@@ -1,0 +1,1018 @@
+selector_events.py:54 DEBUG:Using selector: KqueueSelector
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'type': <Type.STRING: 'STRING'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146acbed0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1468a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146ad82d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:09:55 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=37'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.6682605469643272 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 4.265719439s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '4s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:09:57 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=38'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.14089749687209 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 2.522281441s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '2s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146ceab50>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1468a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146cea8d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:10:04 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=32'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.297804941746534 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 55.247666572s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146cf4a10>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1468a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146cf4710>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:10:54 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=30'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 5.83397068s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '5s'}]}}.
+selector_events.py:54 DEBUG:Using selector: KqueueSelector
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'type': <Type.STRING: 'STRING'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1469f3490>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1465a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1469f3410>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:15:05 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=34'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.7200651840766619 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 54.810972701s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '54s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:15:06 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=32'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.6745703579320965 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 53.018273948s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '53s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a2a410>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1465a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a2a850>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:15:14 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=25'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.202862680590876 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 45.22704173s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '45s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a34650>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1465a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a34390>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:16:04 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=26'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 55.904986533s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a35dd0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1465a3920> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x146a35ad0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:17:04 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=44'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+selector_events.py:54 DEBUG:Using selector: KqueueSelector
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cb3a50>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148ac72d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:27:35 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=34'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.7366422336041931 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 24.953939624s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:27:36 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=43'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.839018415580014 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 23.139258347s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cef510>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cef290>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:27:44 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=13'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.765099790730126 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 15.200380229s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '15s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cf4d10>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cf4a10>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:28:34 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=25'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 25.321330394s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148c77150>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148ad4850>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:29:35 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=33'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cf4f10>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148ceedd0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:30:35 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=30'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.8427520050827964 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 24.77899909s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:30:37 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=27'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.728193842632326 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 22.873789932s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '22s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118004450>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118004090>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:30:44 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=21'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.89949075740434 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 15.041979884s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '15s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118005dd0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118005ad0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:31:34 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=26'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 25.004954172s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1180075d0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1180072d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:32:35 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=44'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118004890>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118005d10>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:33:35 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=33'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.1607988811353103 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 24.737238695s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:33:36 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=33'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.06161326031144 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 23.52021678s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cee110>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148ced450>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:33:43 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=21'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.266306227312704 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 16.34810655s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '16s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cf7190>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x148cf57d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:34:33 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=33'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 26.962837968s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118010890>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x1488a3800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x118010810>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 17:35:33 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=23'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+selector_events.py:54 DEBUG:Using selector: KqueueSelector
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156ab3a90>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x155dc73d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:43:44 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=39'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.1163750104442887 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 15.900880217s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '15s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:43:45 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=37'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.889854443539411 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 14.698130613s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '14s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156aef3d0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156aef110>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:43:53 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=25'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.55043517216389 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 6.426011138s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af4b90>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af4890>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:44:43 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=26'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 16.591023656s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '16s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af62d0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af5fd0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:45:43 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=43'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af5250>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x155d9b650>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:46:43 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=22'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.464116184179175 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 16.285738187s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '16s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:46:45 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=37'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.059758134600488 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 14.741241797s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '14s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af84d0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156aed510>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:46:52 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=21'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.68315045341643 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 7.471118184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '7s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af9690>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af9290>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:47:42 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=35'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 17.658042062s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156afac50>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156afa950>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:48:42 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=34'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:133 INFO:Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+{"parts":[{"text":"Find 3 research papers about quantum computing from 2024."}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156afacd0>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af80d0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:49:42 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=26'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.2412435742456014 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 17.302681915s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}}.
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:49:44 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=64'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.4774594979645155 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 15.852972721s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '15s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156af8d90>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156afac90>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:49:51 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=32'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.50749228100357 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 8.197847053s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156a8c150>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156a8c950>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:50:41 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=28'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+before_sleep.py:65 INFO:Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 18.5704987s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '18s'}]}}.
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156aeed10>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x155ca7800> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x156aedd90>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 19:51:41 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=37'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+2025-11-14 14:11:59,076 - INFO - Plugin 'count_invocation' registered.
+2025-11-14 14:11:59,077 - INFO - [Plugin] Agent run count: 1
+2025-11-14 14:11:59,080 - INFO - [Plugin] LLM request count: 1
+2025-11-14 14:11:59,121 - INFO - Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2025-11-14 14:11:59,267 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:11:59,286 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.1394107891460794 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 40.547985728s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}.
+2025-11-14 14:12:00,517 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:12:00,520 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.123143633552487 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 39.299695936s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}.
+2025-11-14 14:12:07,761 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:12:07,763 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.75415157380048 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 32.053489392s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32s'}]}}.
+2025-11-14 14:12:57,632 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:12:57,639 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 42.188294084s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '42s'}]}}.
+2025-11-14 14:13:57,754 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:14:57,767 - INFO - [Plugin] Agent run count: 2
+2025-11-14 14:14:57,774 - INFO - [Plugin] LLM request count: 2
+2025-11-14 14:14:57,774 - INFO - Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2025-11-14 14:14:57,895 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:14:57,897 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.4696438074443505 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 41.925171565s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}.
+2025-11-14 14:14:59,404 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:14:59,406 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.86138397921226 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 40.415354114s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}.
+2025-11-14 14:15:07,390 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:15:07,395 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.92434098592995 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 32.43308413s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32s'}]}}.
+2025-11-14 14:15:58,653 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:15:58,658 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 41.172176173s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}.
+2025-11-14 14:16:58,765 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:17:58,793 - INFO - [Plugin] Agent run count: 3
+2025-11-14 14:17:58,803 - INFO - [Plugin] LLM request count: 3
+2025-11-14 14:17:58,803 - INFO - Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2025-11-14 14:17:58,904 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:17:58,907 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.7680896386296023 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 40.926383454s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}.
+2025-11-14 14:18:00,739 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:18:00,742 - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.767195174184087 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 39.089483782s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}.
+2025-11-14 14:20:51,560 - asyncio - DEBUG - Using selector: KqueueSelector
+2025-11-14 14:20:51,561 - google_adk.google.adk.plugins.plugin_manager - INFO - Plugin 'logging_plugin' registered.
+2025-11-14 14:20:51,610 - google_adk.google.adk.models.google_llm - INFO - Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2025-11-14 14:20:51,610 - google_adk.google.adk.models.google_llm - DEBUG - 
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them.
+       You must follow these steps:
+   1) Find research papers on the user provided topic using the 'google_search_agent'.
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+   3) Return both the list of research papers and the total number of papers.
+   
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find recent papers on quantum computing"}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+2025-11-14 14:20:51,615 - httpcore.connection - DEBUG - connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2025-11-14 14:20:51,636 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x171e55150>
+2025-11-14 14:20:51,636 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x171ea3890> server_hostname='generativelanguage.googleapis.com' timeout=None
+2025-11-14 14:20:51,661 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1722c79d0>
+2025-11-14 14:20:51,661 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-14 14:20:51,661 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-14 14:20:51,661 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-14 14:20:51,661 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-14 14:20:51,661 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-14 14:20:51,713 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 20:20:11 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=30'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2025-11-14 14:20:51,713 - httpx - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:20:51,713 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-14 14:20:51,713 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-11-14 14:20:51,714 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-14 14:20:51,714 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-14 14:20:51,714 - google_genai._api_client - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.1714269025652657 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 48.121855933s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '48s'}]}}.
+2025-11-14 14:20:52,893 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-14 14:20:52,894 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-14 14:20:52,894 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-14 14:20:52,895 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-14 14:20:52,895 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-14 14:20:52,941 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 20:20:13 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=20'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2025-11-14 14:20:52,942 - httpx - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:20:52,942 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-14 14:20:52,943 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-11-14 14:20:52,943 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-14 14:20:52,944 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-14 14:20:52,944 - google_genai._api_client - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 7.747531250603482 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 46.894006584s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '46s'}]}}.
+2025-11-14 14:21:00,700 - httpcore.connection - DEBUG - close.started
+2025-11-14 14:21:00,701 - httpcore.connection - DEBUG - close.complete
+2025-11-14 14:21:00,701 - httpcore.connection - DEBUG - connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2025-11-14 14:21:00,726 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1723031d0>
+2025-11-14 14:21:00,727 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x171ea3890> server_hostname='generativelanguage.googleapis.com' timeout=None
+2025-11-14 14:21:00,751 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x172302ed0>
+2025-11-14 14:21:00,751 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-14 14:21:00,752 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-14 14:21:00,752 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-14 14:21:00,752 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-14 14:21:00,752 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-14 14:21:00,789 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 20:20:20 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=17'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2025-11-14 14:21:00,789 - httpx - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:21:00,790 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-14 14:21:00,790 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-11-14 14:21:00,790 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-14 14:21:00,791 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-14 14:21:00,791 - google_genai._api_client - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 49.006161685480194 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 39.044461687s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}.
+2025-11-14 14:21:49,808 - httpcore.connection - DEBUG - close.started
+2025-11-14 14:21:49,809 - httpcore.connection - DEBUG - close.complete
+2025-11-14 14:21:49,809 - httpcore.connection - DEBUG - connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2025-11-14 14:21:49,830 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x172310910>
+2025-11-14 14:21:49,830 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x171ea3890> server_hostname='generativelanguage.googleapis.com' timeout=None
+2025-11-14 14:21:49,852 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x172310650>
+2025-11-14 14:21:49,852 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-14 14:21:49,852 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-14 14:21:49,852 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-14 14:21:49,852 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-14 14:21:49,852 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-14 14:21:49,902 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 20:21:10 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=29'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2025-11-14 14:21:49,902 - httpx - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:21:49,902 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-14 14:21:49,902 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-11-14 14:21:49,902 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-14 14:21:49,902 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-14 14:21:49,903 - google_genai._api_client - INFO - Retrying google.genai._api_client.BaseApiClient._async_request_once in 60.0 seconds as it raised ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp\nPlease retry in 49.934938806s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.0-flash-exp', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '49s'}]}}.
+2025-11-14 14:22:49,919 - httpcore.connection - DEBUG - close.started
+2025-11-14 14:22:49,923 - httpcore.connection - DEBUG - close.complete
+2025-11-14 14:22:49,923 - httpcore.connection - DEBUG - connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2025-11-14 14:22:49,952 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x172312090>
+2025-11-14 14:22:49,952 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x171ea3890> server_hostname='generativelanguage.googleapis.com' timeout=None
+2025-11-14 14:22:49,980 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x172311d90>
+2025-11-14 14:22:49,980 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-14 14:22:49,981 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-14 14:22:49,981 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-14 14:22:49,981 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-14 14:22:49,981 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-14 14:22:50,023 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 20:22:10 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=19'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2025-11-14 14:22:50,024 - httpx - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-11-14 14:22:50,025 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-14 14:22:50,026 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-11-14 14:22:50,027 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-14 14:22:50,027 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-14 14:23:50,042 - asyncio - DEBUG - Using selector: KqueueSelector
+2025-11-14 14:23:50,048 - google_adk.google.adk.plugins.plugin_manager - INFO - Plugin 'logging_plugin' registered.
+2025-11-14 14:23:50,062 - google_adk.google.adk.models.google_llm - INFO - Sending out request, model: gemini-2.0-flash-exp, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2025-11-14 14:23:50,063 - google_adk.google.adk.models.google_llm - DEBUG - 
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them.
+       You must follow these steps:
+   1) Find research papers on the user provided topic using the 'google_search_agent'.
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+   3) Return both the list of research papers and the total number of papers.
+   
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find recent papers on quantum computing"}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'items': {'type': <Type.STRING: 'STRING'>}, 'type': <Type.ARRAY: 'ARRAY'>}} 
+-----------------------------------------------------------
+
+2025-11-14 14:23:50,073 - httpcore.connection - DEBUG - close.started
+2025-11-14 14:23:50,074 - httpcore.connection - DEBUG - close.failed exception=RuntimeError('Event loop is closed')

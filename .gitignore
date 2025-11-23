@@ -1,0 +1,7 @@
+.idea/
+venv/
+.venv/
+__pycache__/
+*.DS_Store
+# Project exclude paths
+/final_adk_venv/
